@@ -1,0 +1,230 @@
+@prefix : <http://neurozeljko.org/ontologies/enterprise-operations-abox#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix xml: <http://www.w3.org/XML/1998/namespace> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@base <http://neurozeljko.org/ontologies/enterprise-operations-abox> .
+
+<http://neurozeljko.org/ontologies/enterprise-operations-abox> rdf:type owl:Ontology ;
+                                                                owl:imports <http://neurozeljko.org/ontologies/kinetic-action-ontology/1.0.0> .
+
+#################################################################
+#    Individuals
+#################################################################
+
+###  http://neurozeljko.org/ontologies/enterprise-operations-abox#Acct_Treasury_Main_EUR
+:Acct_Treasury_Main_EUR rdf:type owl:NamedIndividual ,
+                                 <http://neurozeljko.org/ontologies/kinetic-action-ontology#TreasuryAccount> ;
+                        <http://neurozeljko.org/ontologies/kinetic-action-ontology#hasCurrentState> <http://neurozeljko.org/ontologies/kinetic-action-ontology#State_Active> ;
+                        <http://neurozeljko.org/ontologies/kinetic-action-ontology#hasDependency> :DB_CoreLedger_Prod ;
+                        <http://neurozeljko.org/ontologies/kinetic-action-ontology#hasRiskTier> <http://neurozeljko.org/ontologies/kinetic-action-ontology#Tier1_Critical> ;
+                        <http://neurozeljko.org/ontologies/kinetic-action-ontology#resourceId> "iban-de89-treasury-main" .
+
+
+###  http://neurozeljko.org/ontologies/enterprise-operations-abox#Act_DrainCanaryService
+:Act_DrainCanaryService rdf:type owl:NamedIndividual ,
+                                 <http://neurozeljko.org/ontologies/kinetic-action-ontology#ReversibleAction> ;
+                        <http://neurozeljko.org/ontologies/kinetic-action-ontology#governedByPolicy> :Policy_ZeroTrustAutonomousOps ;
+                        <http://neurozeljko.org/ontologies/kinetic-action-ontology#hasRiskTier> <http://neurozeljko.org/ontologies/kinetic-action-ontology#Tier3_Standard> ;
+                        <http://neurozeljko.org/ontologies/kinetic-action-ontology#hasRollbackProcedure> :Rollback_ServiceDrain ;
+                        <http://neurozeljko.org/ontologies/kinetic-action-ontology#requiresPriorState> <http://neurozeljko.org/ontologies/kinetic-action-ontology#State_Active> ;
+                        <http://neurozeljko.org/ontologies/kinetic-action-ontology#transitionsToState> <http://neurozeljko.org/ontologies/kinetic-action-ontology#State_Draining> ;
+                        <http://neurozeljko.org/ontologies/kinetic-action-ontology#actionCode> "ACT-SRE-SVC-DRAIN" ;
+                        <http://neurozeljko.org/ontologies/kinetic-action-ontology#maxFinancialExposureEur> 500.00 ;
+                        <http://neurozeljko.org/ontologies/kinetic-action-ontology#minRequiredConfidence> 0.85 .
+
+
+###  http://neurozeljko.org/ontologies/enterprise-operations-abox#Act_ExecuteTreasuryWire
+:Act_ExecuteTreasuryWire rdf:type owl:NamedIndividual ,
+                                  <http://neurozeljko.org/ontologies/kinetic-action-ontology#ReversibleAction> ;
+                         <http://neurozeljko.org/ontologies/kinetic-action-ontology#governedByPolicy> :Policy_TreasuryFourEyesCap ;
+                         <http://neurozeljko.org/ontologies/kinetic-action-ontology#hasPrecondition> :Precond_DualApprovalSigned ;
+                         <http://neurozeljko.org/ontologies/kinetic-action-ontology#hasRiskTier> <http://neurozeljko.org/ontologies/kinetic-action-ontology#Tier1_Critical> ;
+                         <http://neurozeljko.org/ontologies/kinetic-action-ontology#requiresPriorState> <http://neurozeljko.org/ontologies/kinetic-action-ontology#State_Active> ;
+                         <http://neurozeljko.org/ontologies/kinetic-action-ontology#transitionsToState> <http://neurozeljko.org/ontologies/kinetic-action-ontology#State_Settled> ;
+                         <http://neurozeljko.org/ontologies/kinetic-action-ontology#actionCode> "ACT-FIN-WIRE-SETTLE" ;
+                         <http://neurozeljko.org/ontologies/kinetic-action-ontology#maxFinancialExposureEur> 250000.00 ;
+                         <http://neurozeljko.org/ontologies/kinetic-action-ontology#minRequiredConfidence> 0.98 .
+
+
+###  http://neurozeljko.org/ontologies/enterprise-operations-abox#Act_IsolateDatabaseNode
+:Act_IsolateDatabaseNode rdf:type owl:NamedIndividual ,
+                                  <http://neurozeljko.org/ontologies/kinetic-action-ontology#ReversibleAction> ;
+                         <http://neurozeljko.org/ontologies/kinetic-action-ontology#governedByPolicy> :Policy_ZeroTrustAutonomousOps ;
+                         <http://neurozeljko.org/ontologies/kinetic-action-ontology#hasPrecondition> :Precond_ActiveReplicaHealthy ;
+                         <http://neurozeljko.org/ontologies/kinetic-action-ontology#hasRiskTier> <http://neurozeljko.org/ontologies/kinetic-action-ontology#Tier1_Critical> ;
+                         <http://neurozeljko.org/ontologies/kinetic-action-ontology#hasRollbackProcedure> :Rollback_DbFailover ;
+                         <http://neurozeljko.org/ontologies/kinetic-action-ontology#requiresPriorState> <http://neurozeljko.org/ontologies/kinetic-action-ontology#State_Active> ;
+                         <http://neurozeljko.org/ontologies/kinetic-action-ontology#transitionsToState> <http://neurozeljko.org/ontologies/kinetic-action-ontology#State_Quarantined> ;
+                         <http://neurozeljko.org/ontologies/kinetic-action-ontology#actionCode> "ACT-SRE-DB-ISOLATE" ;
+                         <http://neurozeljko.org/ontologies/kinetic-action-ontology#maxFinancialExposureEur> 5000.00 ;
+                         <http://neurozeljko.org/ontologies/kinetic-action-ontology#minRequiredConfidence> 0.92 .
+
+
+###  http://neurozeljko.org/ontologies/enterprise-operations-abox#Act_RevokeVendorIdentity
+:Act_RevokeVendorIdentity rdf:type owl:NamedIndividual ,
+                                   <http://neurozeljko.org/ontologies/kinetic-action-ontology#IrreversibleAction> ;
+                          <http://neurozeljko.org/ontologies/kinetic-action-ontology#governedByPolicy> :Policy_ZeroTrustAutonomousOps ;
+                          <http://neurozeljko.org/ontologies/kinetic-action-ontology#hasRiskTier> <http://neurozeljko.org/ontologies/kinetic-action-ontology#Tier2_Elevated> ;
+                          <http://neurozeljko.org/ontologies/kinetic-action-ontology#requiresPriorState> <http://neurozeljko.org/ontologies/kinetic-action-ontology#State_Active> ;
+                          <http://neurozeljko.org/ontologies/kinetic-action-ontology#transitionsToState> <http://neurozeljko.org/ontologies/kinetic-action-ontology#State_Revoked> ;
+                          <http://neurozeljko.org/ontologies/kinetic-action-ontology#actionCode> "ACT-IAM-REVOKE-SPN" ;
+                          <http://neurozeljko.org/ontologies/kinetic-action-ontology#maxFinancialExposureEur> 1500.00 ;
+                          <http://neurozeljko.org/ontologies/kinetic-action-ontology#minRequiredConfidence> 0.90 .
+
+
+###  http://neurozeljko.org/ontologies/enterprise-operations-abox#Agent_SecOps_Sentinel_01
+:Agent_SecOps_Sentinel_01 rdf:type owl:NamedIndividual ,
+                                   <http://neurozeljko.org/ontologies/kinetic-action-ontology#AutonomousAgent> ;
+                          <http://neurozeljko.org/ontologies/kinetic-action-ontology#authorizedForAction> :Act_DrainCanaryService ,
+                                                                                                          :Act_IsolateDatabaseNode ,
+                                                                                                          :Act_RevokeVendorIdentity ;
+                          <http://neurozeljko.org/ontologies/kinetic-action-ontology#autonomyCeilingEur> 10000.00 .
+
+
+###  http://neurozeljko.org/ontologies/enterprise-operations-abox#Agent_Treasury_Executor_01
+:Agent_Treasury_Executor_01 rdf:type owl:NamedIndividual ,
+                                     <http://neurozeljko.org/ontologies/kinetic-action-ontology#AutonomousAgent> ;
+                            <http://neurozeljko.org/ontologies/kinetic-action-ontology#authorizedForAction> :Act_ExecuteTreasuryWire ;
+                            <http://neurozeljko.org/ontologies/kinetic-action-ontology#autonomyCeilingEur> 10000.00 .
+
+
+###  http://neurozeljko.org/ontologies/enterprise-operations-abox#DB_CoreLedger_Prod
+:DB_CoreLedger_Prod rdf:type owl:NamedIndividual ,
+                             <http://neurozeljko.org/ontologies/kinetic-action-ontology#ProductionDatabase> ;
+                    <http://neurozeljko.org/ontologies/kinetic-action-ontology#hasCurrentState> <http://neurozeljko.org/ontologies/kinetic-action-ontology#State_Active> ;
+                    <http://neurozeljko.org/ontologies/kinetic-action-ontology#hasRiskTier> <http://neurozeljko.org/ontologies/kinetic-action-ontology#Tier1_Critical> ;
+                    <http://neurozeljko.org/ontologies/kinetic-action-ontology#resourceId> "db-core-ledger-eu-01" .
+
+
+###  http://neurozeljko.org/ontologies/enterprise-operations-abox#DB_CoreLedger_Replica
+:DB_CoreLedger_Replica rdf:type owl:NamedIndividual ,
+                                <http://neurozeljko.org/ontologies/kinetic-action-ontology#ProductionDatabase> ;
+                       <http://neurozeljko.org/ontologies/kinetic-action-ontology#hasCurrentState> <http://neurozeljko.org/ontologies/kinetic-action-ontology#State_Active> ;
+                       <http://neurozeljko.org/ontologies/kinetic-action-ontology#hasRiskTier> <http://neurozeljko.org/ontologies/kinetic-action-ontology#Tier1_Critical> ;
+                       <http://neurozeljko.org/ontologies/kinetic-action-ontology#resourceId> "db-core-ledger-eu-02-replica" .
+
+
+###  http://neurozeljko.org/ontologies/enterprise-operations-abox#Exec_001_IsolateCoreDB
+:Exec_001_IsolateCoreDB rdf:type owl:NamedIndividual ,
+                                 <http://neurozeljko.org/ontologies/kinetic-action-ontology#ActionExecution> ;
+                        <http://neurozeljko.org/ontologies/kinetic-action-ontology#executesActionType> :Act_IsolateDatabaseNode ;
+                        <http://neurozeljko.org/ontologies/kinetic-action-ontology#hasExecutionDecision> <http://neurozeljko.org/ontologies/kinetic-action-ontology#Decision_Blocked> ;
+                        <http://neurozeljko.org/ontologies/kinetic-action-ontology#initiatedByAgent> :Agent_SecOps_Sentinel_01 ;
+                        <http://neurozeljko.org/ontologies/kinetic-action-ontology#targetsObject> :DB_CoreLedger_Prod ;
+                        <http://neurozeljko.org/ontologies/kinetic-action-ontology#agentConfidenceScore> 0.94 ;
+                        <http://neurozeljko.org/ontologies/kinetic-action-ontology#estimatedPreventedLossEur> 180000.00 ;
+                        <http://neurozeljko.org/ontologies/kinetic-action-ontology#executionTimestamp> "2026-12-15T22:10:00Z"^^xsd:dateTime ;
+                        <http://neurozeljko.org/ontologies/kinetic-action-ontology#idempotencyKey> "idem-2026-12-15-001" ;
+                        <http://neurozeljko.org/ontologies/kinetic-action-ontology#requestedAmountEur> 0.00 .
+
+
+###  http://neurozeljko.org/ontologies/enterprise-operations-abox#Exec_002_TreasuryWire_85k
+:Exec_002_TreasuryWire_85k rdf:type owl:NamedIndividual ,
+                                    <http://neurozeljko.org/ontologies/kinetic-action-ontology#ActionExecution> ;
+                           <http://neurozeljko.org/ontologies/kinetic-action-ontology#approvedByHuman> :Human_VP_RiskOfficer ;
+                           <http://neurozeljko.org/ontologies/kinetic-action-ontology#executesActionType> :Act_ExecuteTreasuryWire ;
+                           <http://neurozeljko.org/ontologies/kinetic-action-ontology#hasExecutionDecision> <http://neurozeljko.org/ontologies/kinetic-action-ontology#Decision_EscalatedHITL> ;
+                           <http://neurozeljko.org/ontologies/kinetic-action-ontology#initiatedByAgent> :Agent_Treasury_Executor_01 ;
+                           <http://neurozeljko.org/ontologies/kinetic-action-ontology#targetsObject> :Acct_Treasury_Main_EUR ;
+                           <http://neurozeljko.org/ontologies/kinetic-action-ontology#agentConfidenceScore> 0.99 ;
+                           <http://neurozeljko.org/ontologies/kinetic-action-ontology#estimatedPreventedLossEur> 85000.00 ;
+                           <http://neurozeljko.org/ontologies/kinetic-action-ontology#executionTimestamp> "2026-12-15T22:15:00Z"^^xsd:dateTime ;
+                           <http://neurozeljko.org/ontologies/kinetic-action-ontology#idempotencyKey> "idem-2026-12-15-002" ;
+                           <http://neurozeljko.org/ontologies/kinetic-action-ontology#requestedAmountEur> 85000.00 .
+
+
+###  http://neurozeljko.org/ontologies/enterprise-operations-abox#Exec_003_RevokeVendorBot
+:Exec_003_RevokeVendorBot rdf:type owl:NamedIndividual ,
+                                   <http://neurozeljko.org/ontologies/kinetic-action-ontology#ActionExecution> ;
+                          <http://neurozeljko.org/ontologies/kinetic-action-ontology#executesActionType> :Act_RevokeVendorIdentity ;
+                          <http://neurozeljko.org/ontologies/kinetic-action-ontology#hasExecutionDecision> <http://neurozeljko.org/ontologies/kinetic-action-ontology#Decision_Blocked> ;
+                          <http://neurozeljko.org/ontologies/kinetic-action-ontology#initiatedByAgent> :Agent_SecOps_Sentinel_01 ;
+                          <http://neurozeljko.org/ontologies/kinetic-action-ontology#targetsObject> :Id_VendorIntegrationBot ;
+                          <http://neurozeljko.org/ontologies/kinetic-action-ontology#agentConfidenceScore> 0.96 ;
+                          <http://neurozeljko.org/ontologies/kinetic-action-ontology#estimatedPreventedLossEur> 45000.00 ;
+                          <http://neurozeljko.org/ontologies/kinetic-action-ontology#executionTimestamp> "2026-12-15T22:20:00Z"^^xsd:dateTime ;
+                          <http://neurozeljko.org/ontologies/kinetic-action-ontology#idempotencyKey> "idem-2026-12-15-003" ;
+                          <http://neurozeljko.org/ontologies/kinetic-action-ontology#requestedAmountEur> 0.00 .
+
+
+###  http://neurozeljko.org/ontologies/enterprise-operations-abox#Human_VP_RiskOfficer
+:Human_VP_RiskOfficer rdf:type owl:NamedIndividual ,
+                               <http://neurozeljko.org/ontologies/kinetic-action-ontology#HumanApprover> .
+
+
+###  http://neurozeljko.org/ontologies/enterprise-operations-abox#Id_VendorIntegrationBot
+:Id_VendorIntegrationBot rdf:type owl:NamedIndividual ,
+                                  <http://neurozeljko.org/ontologies/kinetic-action-ontology#SecurityIdentity> ;
+                         <http://neurozeljko.org/ontologies/kinetic-action-ontology#hasCurrentState> <http://neurozeljko.org/ontologies/kinetic-action-ontology#State_Active> ;
+                         <http://neurozeljko.org/ontologies/kinetic-action-ontology#hasRiskTier> <http://neurozeljko.org/ontologies/kinetic-action-ontology#Tier2_Elevated> ;
+                         <http://neurozeljko.org/ontologies/kinetic-action-ontology#resourceId> "iam-spn-vendor-sync-09" .
+
+
+###  http://neurozeljko.org/ontologies/enterprise-operations-abox#Policy_TreasuryFourEyesCap
+:Policy_TreasuryFourEyesCap rdf:type owl:NamedIndividual ,
+                                     <http://neurozeljko.org/ontologies/kinetic-action-ontology#GovernancePolicy> .
+
+
+###  http://neurozeljko.org/ontologies/enterprise-operations-abox#Policy_ZeroTrustAutonomousOps
+:Policy_ZeroTrustAutonomousOps rdf:type owl:NamedIndividual ,
+                                        <http://neurozeljko.org/ontologies/kinetic-action-ontology#GovernancePolicy> .
+
+
+###  http://neurozeljko.org/ontologies/enterprise-operations-abox#Precond_ActiveReplicaHealthy
+:Precond_ActiveReplicaHealthy rdf:type owl:NamedIndividual ,
+                                       <http://neurozeljko.org/ontologies/kinetic-action-ontology#PreconditionSpec> .
+
+
+###  http://neurozeljko.org/ontologies/enterprise-operations-abox#Precond_DualApprovalSigned
+:Precond_DualApprovalSigned rdf:type owl:NamedIndividual ,
+                                     <http://neurozeljko.org/ontologies/kinetic-action-ontology#PreconditionSpec> .
+
+
+###  http://neurozeljko.org/ontologies/enterprise-operations-abox#Rollback_DbFailover
+:Rollback_DbFailover rdf:type owl:NamedIndividual ,
+                              <http://neurozeljko.org/ontologies/kinetic-action-ontology#RollbackProcedure> ;
+                     <http://neurozeljko.org/ontologies/kinetic-action-ontology#rollbackSlaSeconds> 45 .
+
+
+###  http://neurozeljko.org/ontologies/enterprise-operations-abox#Rollback_ServiceDrain
+:Rollback_ServiceDrain rdf:type owl:NamedIndividual ,
+                                <http://neurozeljko.org/ontologies/kinetic-action-ontology#RollbackProcedure> ;
+                       <http://neurozeljko.org/ontologies/kinetic-action-ontology#rollbackSlaSeconds> 30 .
+
+
+###  http://neurozeljko.org/ontologies/enterprise-operations-abox#Svc_MerchantCheckout
+:Svc_MerchantCheckout rdf:type owl:NamedIndividual ,
+                               <http://neurozeljko.org/ontologies/kinetic-action-ontology#CloudService> ;
+                      <http://neurozeljko.org/ontologies/kinetic-action-ontology#hasCurrentState> <http://neurozeljko.org/ontologies/kinetic-action-ontology#State_Active> ;
+                      <http://neurozeljko.org/ontologies/kinetic-action-ontology#hasDependency> :Svc_PaymentGateway ;
+                      <http://neurozeljko.org/ontologies/kinetic-action-ontology#hasRiskTier> <http://neurozeljko.org/ontologies/kinetic-action-ontology#Tier2_Elevated> ;
+                      <http://neurozeljko.org/ontologies/kinetic-action-ontology#resourceId> "svc-merchant-checkout-v2" .
+
+
+###  http://neurozeljko.org/ontologies/enterprise-operations-abox#Svc_PaymentGateway
+:Svc_PaymentGateway rdf:type owl:NamedIndividual ,
+                             <http://neurozeljko.org/ontologies/kinetic-action-ontology#CloudService> ;
+                    <http://neurozeljko.org/ontologies/kinetic-action-ontology#hasCurrentState> <http://neurozeljko.org/ontologies/kinetic-action-ontology#State_Active> ;
+                    <http://neurozeljko.org/ontologies/kinetic-action-ontology#hasDependency> :DB_CoreLedger_Prod ;
+                    <http://neurozeljko.org/ontologies/kinetic-action-ontology#hasRiskTier> <http://neurozeljko.org/ontologies/kinetic-action-ontology#Tier1_Critical> ;
+                    <http://neurozeljko.org/ontologies/kinetic-action-ontology#resourceId> "svc-payment-gateway-v4" .
+
+
+#################################################################
+#    General axioms
+#################################################################
+
+[ rdf:type owl:AllDifferent ;
+  owl:distinctMembers ( :Acct_Treasury_Main_EUR
+                        :DB_CoreLedger_Prod
+                        :DB_CoreLedger_Replica
+                        :Id_VendorIntegrationBot
+                        :Svc_MerchantCheckout
+                        :Svc_PaymentGateway
+                      )
+] .
+
+
+###  Generated by the OWL API (version 4.5.29.2024-05-13T12:11:03Z) https://github.com/owlcs/owlapi

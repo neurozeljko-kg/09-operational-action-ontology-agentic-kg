@@ -1,0 +1,12 @@
+PREFIX kao: <http://neurozeljko.org/ontologies/kinetic-action-ontology#>
+
+SELECT ?execution ?agent ?requestedAmountEur ?autonomyCeilingEur ?decision ?humanApprover
+WHERE {
+    ?execution a kao:ActionExecution ;
+               kao:initiatedByAgent ?agent ;
+               kao:requestedAmountEur ?requestedAmountEur ;
+               kao:hasExecutionDecision ?decision .
+    ?agent kao:autonomyCeilingEur ?autonomyCeilingEur .
+    OPTIONAL { ?execution kao:approvedByHuman ?humanApprover . }
+}
+ORDER BY DESC(?requestedAmountEur)

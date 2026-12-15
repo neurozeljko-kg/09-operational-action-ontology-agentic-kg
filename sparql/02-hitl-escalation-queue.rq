@@ -1,0 +1,12 @@
+PREFIX kao: <http://neurozeljko.org/ontologies/kinetic-action-ontology#>
+
+SELECT ?action ?actionCode ?riskTier ?maxExposureEur ?inferredClass
+WHERE {
+    ?action a kao:ActionType ;
+            kao:actionCode ?actionCode ;
+            kao:hasRiskTier ?riskTier ;
+            kao:maxFinancialExposureEur ?maxExposureEur ;
+            a ?inferredClass .
+    FILTER (?inferredClass IN (kao:CriticalRiskAction, kao:HighExposureAction, kao:HitlMandatoryAction))
+}
+ORDER BY ?action ?inferredClass

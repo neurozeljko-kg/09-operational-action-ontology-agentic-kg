@@ -1,0 +1,498 @@
+@prefix : <http://www.semanticweb.org/euroneuro/ontologies/2026/11/untitled-ontology-23/> .
+@prefix kao: <http://neurozeljko.org/ontologies/kinetic-action-ontology#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix xml: <http://www.w3.org/XML/1998/namespace> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix odrl: <http://www.w3.org/ns/odrl/2/> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@base <http://www.semanticweb.org/euroneuro/ontologies/2026/11/untitled-ontology-23/> .
+
+<http://neurozeljko.org/ontologies/kinetic-action-ontology> rdf:type owl:Ontology ;
+                                                             owl:versionIRI <http://neurozeljko.org/ontologies/kinetic-action-ontology/1.0.0> .
+
+#################################################################
+#    Object Properties
+#################################################################
+
+###  http://neurozeljko.org/ontologies/kinetic-action-ontology#approvedByHuman
+kao:approvedByHuman rdf:type owl:ObjectProperty ;
+                    rdfs:subPropertyOf prov:wasAssociatedWith ;
+                    rdfs:domain kao:ActionExecution ;
+                    rdfs:range kao:HumanApprover .
+
+
+###  http://neurozeljko.org/ontologies/kinetic-action-ontology#authorizedForAction
+kao:authorizedForAction rdf:type owl:ObjectProperty ;
+                        rdfs:domain kao:AutonomousAgent ;
+                        rdfs:range kao:ActionType .
+
+
+###  http://neurozeljko.org/ontologies/kinetic-action-ontology#executesActionType
+kao:executesActionType rdf:type owl:ObjectProperty ,
+                                owl:FunctionalProperty ;
+                       rdfs:domain kao:ActionExecution ;
+                       rdfs:range kao:ActionType .
+
+
+###  http://neurozeljko.org/ontologies/kinetic-action-ontology#governedByPolicy
+kao:governedByPolicy rdf:type owl:ObjectProperty ;
+                     rdfs:domain kao:ActionType ;
+                     rdfs:range kao:GovernancePolicy .
+
+
+###  http://neurozeljko.org/ontologies/kinetic-action-ontology#hasActiveReplica
+kao:hasActiveReplica rdf:type owl:ObjectProperty ;
+                     rdfs:domain kao:ProductionDatabase ;
+                     rdfs:range kao:ProductionDatabase .
+
+
+###  http://neurozeljko.org/ontologies/kinetic-action-ontology#hasCurrentState
+kao:hasCurrentState rdf:type owl:ObjectProperty ,
+                             owl:FunctionalProperty ;
+                    rdfs:domain kao:DomainObject ;
+                    rdfs:range kao:LifecycleState .
+
+
+###  http://neurozeljko.org/ontologies/kinetic-action-ontology#hasDependency
+kao:hasDependency rdf:type owl:ObjectProperty ;
+                  owl:inverseOf kao:isDependencyOf ;
+                  rdf:type owl:TransitiveProperty ;
+                  rdfs:domain kao:DomainObject ;
+                  rdfs:range kao:DomainObject .
+
+
+###  http://neurozeljko.org/ontologies/kinetic-action-ontology#hasExecutionDecision
+kao:hasExecutionDecision rdf:type owl:ObjectProperty ,
+                                  owl:FunctionalProperty ;
+                         rdfs:domain kao:ActionExecution ;
+                         rdfs:range kao:ExecutionDecision .
+
+
+###  http://neurozeljko.org/ontologies/kinetic-action-ontology#hasPrecondition
+kao:hasPrecondition rdf:type owl:ObjectProperty ;
+                    rdfs:domain kao:ActionType ;
+                    rdfs:range kao:PreconditionSpec .
+
+
+###  http://neurozeljko.org/ontologies/kinetic-action-ontology#hasRiskTier
+kao:hasRiskTier rdf:type owl:ObjectProperty ,
+                         owl:FunctionalProperty ;
+                rdfs:domain [ rdf:type owl:Class ;
+                              owl:unionOf ( kao:ActionType
+                                            kao:DomainObject
+                                          )
+                            ] ;
+                rdfs:range kao:RiskTier .
+
+
+###  http://neurozeljko.org/ontologies/kinetic-action-ontology#hasRollbackProcedure
+kao:hasRollbackProcedure rdf:type owl:ObjectProperty ;
+                         rdfs:domain kao:ActionType ;
+                         rdfs:range kao:RollbackProcedure .
+
+
+###  http://neurozeljko.org/ontologies/kinetic-action-ontology#impactsUpstreamObject
+kao:impactsUpstreamObject rdf:type owl:ObjectProperty ;
+                          rdfs:domain kao:ActionExecution ;
+                          rdfs:range kao:DomainObject ;
+                          owl:propertyChainAxiom ( kao:targetsObject
+                                                   kao:isDependencyOf
+                                                 ) .
+
+
+###  http://neurozeljko.org/ontologies/kinetic-action-ontology#initiatedByAgent
+kao:initiatedByAgent rdf:type owl:ObjectProperty ;
+                     rdfs:subPropertyOf prov:wasAssociatedWith ;
+                     rdf:type owl:FunctionalProperty ;
+                     rdfs:domain kao:ActionExecution ;
+                     rdfs:range kao:AutonomousAgent .
+
+
+###  http://neurozeljko.org/ontologies/kinetic-action-ontology#isDependencyOf
+kao:isDependencyOf rdf:type owl:ObjectProperty ,
+                            owl:TransitiveProperty ;
+                   rdfs:domain kao:DomainObject ;
+                   rdfs:range kao:DomainObject .
+
+
+###  http://neurozeljko.org/ontologies/kinetic-action-ontology#requiresPriorState
+kao:requiresPriorState rdf:type owl:ObjectProperty ;
+                       rdfs:domain kao:ActionType ;
+                       rdfs:range kao:LifecycleState .
+
+
+###  http://neurozeljko.org/ontologies/kinetic-action-ontology#targetsObject
+kao:targetsObject rdf:type owl:ObjectProperty ;
+                  rdfs:domain kao:ActionExecution ;
+                  rdfs:range kao:DomainObject .
+
+
+###  http://neurozeljko.org/ontologies/kinetic-action-ontology#transitionsToState
+kao:transitionsToState rdf:type owl:ObjectProperty ,
+                                owl:FunctionalProperty ;
+                       rdfs:domain kao:ActionType ;
+                       rdfs:range kao:LifecycleState .
+
+
+###  http://www.w3.org/ns/prov#wasAssociatedWith
+prov:wasAssociatedWith rdf:type owl:ObjectProperty .
+
+
+#################################################################
+#    Data properties
+#################################################################
+
+###  http://neurozeljko.org/ontologies/kinetic-action-ontology#actionCode
+kao:actionCode rdf:type owl:DatatypeProperty ,
+                        owl:FunctionalProperty ;
+               rdfs:domain kao:ActionType ;
+               rdfs:range xsd:string .
+
+
+###  http://neurozeljko.org/ontologies/kinetic-action-ontology#agentConfidenceScore
+kao:agentConfidenceScore rdf:type owl:DatatypeProperty ,
+                                  owl:FunctionalProperty ;
+                         rdfs:domain kao:ActionExecution ;
+                         rdfs:range xsd:decimal .
+
+
+###  http://neurozeljko.org/ontologies/kinetic-action-ontology#autonomyCeilingEur
+kao:autonomyCeilingEur rdf:type owl:DatatypeProperty ,
+                                owl:FunctionalProperty ;
+                       rdfs:domain kao:AutonomousAgent ;
+                       rdfs:range xsd:decimal .
+
+
+###  http://neurozeljko.org/ontologies/kinetic-action-ontology#estimatedPreventedLossEur
+kao:estimatedPreventedLossEur rdf:type owl:DatatypeProperty ,
+                                       owl:FunctionalProperty ;
+                              rdfs:domain kao:ActionExecution ;
+                              rdfs:range xsd:decimal .
+
+
+###  http://neurozeljko.org/ontologies/kinetic-action-ontology#executionTimestamp
+kao:executionTimestamp rdf:type owl:DatatypeProperty ,
+                                owl:FunctionalProperty ;
+                       rdfs:domain kao:ActionExecution ;
+                       rdfs:range xsd:dateTime .
+
+
+###  http://neurozeljko.org/ontologies/kinetic-action-ontology#idempotencyKey
+kao:idempotencyKey rdf:type owl:DatatypeProperty ,
+                            owl:FunctionalProperty ;
+                   rdfs:domain kao:ActionExecution ;
+                   rdfs:range xsd:string .
+
+
+###  http://neurozeljko.org/ontologies/kinetic-action-ontology#maxFinancialExposureEur
+kao:maxFinancialExposureEur rdf:type owl:DatatypeProperty ,
+                                     owl:FunctionalProperty ;
+                            rdfs:domain kao:ActionType ;
+                            rdfs:range xsd:decimal .
+
+
+###  http://neurozeljko.org/ontologies/kinetic-action-ontology#minRequiredConfidence
+kao:minRequiredConfidence rdf:type owl:DatatypeProperty ,
+                                   owl:FunctionalProperty ;
+                          rdfs:domain kao:ActionType ;
+                          rdfs:range xsd:decimal .
+
+
+###  http://neurozeljko.org/ontologies/kinetic-action-ontology#requestedAmountEur
+kao:requestedAmountEur rdf:type owl:DatatypeProperty ,
+                                owl:FunctionalProperty ;
+                       rdfs:domain kao:ActionExecution ;
+                       rdfs:range xsd:decimal .
+
+
+###  http://neurozeljko.org/ontologies/kinetic-action-ontology#resourceId
+kao:resourceId rdf:type owl:DatatypeProperty ,
+                        owl:FunctionalProperty ;
+               rdfs:domain kao:DomainObject ;
+               rdfs:range xsd:string .
+
+
+###  http://neurozeljko.org/ontologies/kinetic-action-ontology#rollbackSlaSeconds
+kao:rollbackSlaSeconds rdf:type owl:DatatypeProperty ,
+                                owl:FunctionalProperty ;
+                       rdfs:domain kao:RollbackProcedure ;
+                       rdfs:range xsd:integer .
+
+
+#################################################################
+#    Classes
+#################################################################
+
+###  http://neurozeljko.org/ontologies/kinetic-action-ontology#ActionExecution
+kao:ActionExecution rdf:type owl:Class ;
+                    rdfs:subClassOf prov:Activity .
+
+
+###  http://neurozeljko.org/ontologies/kinetic-action-ontology#ActionType
+kao:ActionType rdf:type owl:Class .
+
+
+###  http://neurozeljko.org/ontologies/kinetic-action-ontology#AutonomousAgent
+kao:AutonomousAgent rdf:type owl:Class ;
+                    rdfs:subClassOf prov:Agent ;
+                    owl:disjointWith kao:HumanApprover .
+
+
+###  http://neurozeljko.org/ontologies/kinetic-action-ontology#CloudService
+kao:CloudService rdf:type owl:Class ;
+                 rdfs:subClassOf kao:DomainObject .
+
+
+###  http://neurozeljko.org/ontologies/kinetic-action-ontology#CriticalRiskAction
+kao:CriticalRiskAction rdf:type owl:Class ;
+                       owl:equivalentClass [ owl:intersectionOf ( kao:ActionType
+                                                                  [ rdf:type owl:Restriction ;
+                                                                    owl:onProperty kao:hasRiskTier ;
+                                                                    owl:hasValue kao:Tier1_Critical
+                                                                  ]
+                                                                ) ;
+                                             rdf:type owl:Class
+                                           ] ;
+                       rdfs:subClassOf kao:HitlMandatoryAction .
+
+
+###  http://neurozeljko.org/ontologies/kinetic-action-ontology#CustomerContract
+kao:CustomerContract rdf:type owl:Class ;
+                     rdfs:subClassOf kao:DomainObject .
+
+
+###  http://neurozeljko.org/ontologies/kinetic-action-ontology#DomainObject
+kao:DomainObject rdf:type owl:Class ;
+                 rdfs:subClassOf prov:Entity .
+
+
+###  http://neurozeljko.org/ontologies/kinetic-action-ontology#ExecutionDecision
+kao:ExecutionDecision rdf:type owl:Class .
+
+
+###  http://neurozeljko.org/ontologies/kinetic-action-ontology#GovernancePolicy
+kao:GovernancePolicy rdf:type owl:Class ;
+                     rdfs:subClassOf odrl:Policy .
+
+
+###  http://neurozeljko.org/ontologies/kinetic-action-ontology#HighExposureAction
+kao:HighExposureAction rdf:type owl:Class ;
+                       owl:equivalentClass [ owl:intersectionOf ( kao:ActionType
+                                                                  [ rdf:type owl:Restriction ;
+                                                                    owl:onProperty kao:maxFinancialExposureEur ;
+                                                                    owl:someValuesFrom [ rdf:type rdfs:Datatype ;
+                                                                                         owl:onDatatype xsd:decimal ;
+                                                                                         owl:withRestrictions ( [ xsd:minInclusive 10000.00
+                                                                                                                ]
+                                                                                                              )
+                                                                                       ]
+                                                                  ]
+                                                                ) ;
+                                             rdf:type owl:Class
+                                           ] ;
+                       rdfs:subClassOf kao:HitlMandatoryAction .
+
+
+###  http://neurozeljko.org/ontologies/kinetic-action-ontology#HitlMandatoryAction
+kao:HitlMandatoryAction rdf:type owl:Class ;
+                        rdfs:subClassOf kao:ActionType .
+
+
+###  http://neurozeljko.org/ontologies/kinetic-action-ontology#HumanApprover
+kao:HumanApprover rdf:type owl:Class ;
+                  rdfs:subClassOf prov:Agent .
+
+
+###  http://neurozeljko.org/ontologies/kinetic-action-ontology#IrreversibleAction
+kao:IrreversibleAction rdf:type owl:Class ;
+                       rdfs:subClassOf kao:HitlMandatoryAction ,
+                                       kao:StateMutatingAction ;
+                       owl:disjointWith kao:ReversibleAction .
+
+
+###  http://neurozeljko.org/ontologies/kinetic-action-ontology#LifecycleState
+kao:LifecycleState rdf:type owl:Class .
+
+
+###  http://neurozeljko.org/ontologies/kinetic-action-ontology#PreconditionSpec
+kao:PreconditionSpec rdf:type owl:Class .
+
+
+###  http://neurozeljko.org/ontologies/kinetic-action-ontology#ProductionDatabase
+kao:ProductionDatabase rdf:type owl:Class ;
+                       rdfs:subClassOf kao:DomainObject .
+
+
+###  http://neurozeljko.org/ontologies/kinetic-action-ontology#ReadOnlyAction
+kao:ReadOnlyAction rdf:type owl:Class ;
+                   rdfs:subClassOf kao:ActionType ;
+                   owl:disjointWith kao:StateMutatingAction .
+
+
+###  http://neurozeljko.org/ontologies/kinetic-action-ontology#ReversibleAction
+kao:ReversibleAction rdf:type owl:Class ;
+                     rdfs:subClassOf kao:StateMutatingAction .
+
+
+###  http://neurozeljko.org/ontologies/kinetic-action-ontology#RiskTier
+kao:RiskTier rdf:type owl:Class .
+
+
+###  http://neurozeljko.org/ontologies/kinetic-action-ontology#RollbackProcedure
+kao:RollbackProcedure rdf:type owl:Class .
+
+
+###  http://neurozeljko.org/ontologies/kinetic-action-ontology#SecurityIdentity
+kao:SecurityIdentity rdf:type owl:Class ;
+                     rdfs:subClassOf kao:DomainObject .
+
+
+###  http://neurozeljko.org/ontologies/kinetic-action-ontology#StateMutatingAction
+kao:StateMutatingAction rdf:type owl:Class ;
+                        rdfs:subClassOf kao:ActionType .
+
+
+###  http://neurozeljko.org/ontologies/kinetic-action-ontology#TreasuryAccount
+kao:TreasuryAccount rdf:type owl:Class ;
+                    rdfs:subClassOf kao:DomainObject .
+
+
+###  http://www.w3.org/ns/odrl/2/Policy
+odrl:Policy rdf:type owl:Class .
+
+
+###  http://www.w3.org/ns/prov#Activity
+prov:Activity rdf:type owl:Class .
+
+
+###  http://www.w3.org/ns/prov#Agent
+prov:Agent rdf:type owl:Class .
+
+
+###  http://www.w3.org/ns/prov#Entity
+prov:Entity rdf:type owl:Class .
+
+
+#################################################################
+#    Individuals
+#################################################################
+
+###  http://neurozeljko.org/ontologies/kinetic-action-ontology#Decision_Approved
+kao:Decision_Approved rdf:type owl:NamedIndividual ,
+                               kao:ExecutionDecision .
+
+
+###  http://neurozeljko.org/ontologies/kinetic-action-ontology#Decision_Blocked
+kao:Decision_Blocked rdf:type owl:NamedIndividual ,
+                              kao:ExecutionDecision .
+
+
+###  http://neurozeljko.org/ontologies/kinetic-action-ontology#Decision_EscalatedHITL
+kao:Decision_EscalatedHITL rdf:type owl:NamedIndividual ,
+                                    kao:ExecutionDecision .
+
+
+###  http://neurozeljko.org/ontologies/kinetic-action-ontology#State_Active
+kao:State_Active rdf:type owl:NamedIndividual .
+
+
+###  http://neurozeljko.org/ontologies/kinetic-action-ontology#State_Degraded
+kao:State_Degraded rdf:type owl:NamedIndividual .
+
+
+###  http://neurozeljko.org/ontologies/kinetic-action-ontology#State_Draining
+kao:State_Draining rdf:type owl:NamedIndividual .
+
+
+###  http://neurozeljko.org/ontologies/kinetic-action-ontology#State_Frozen
+kao:State_Frozen rdf:type owl:NamedIndividual .
+
+
+###  http://neurozeljko.org/ontologies/kinetic-action-ontology#State_Quarantined
+kao:State_Quarantined rdf:type owl:NamedIndividual .
+
+
+###  http://neurozeljko.org/ontologies/kinetic-action-ontology#State_Revoked
+kao:State_Revoked rdf:type owl:NamedIndividual .
+
+
+###  http://neurozeljko.org/ontologies/kinetic-action-ontology#State_Settled
+kao:State_Settled rdf:type owl:NamedIndividual .
+
+
+###  http://neurozeljko.org/ontologies/kinetic-action-ontology#Tier1_Critical
+kao:Tier1_Critical rdf:type owl:NamedIndividual ,
+                            kao:RiskTier ;
+                   owl:differentFrom kao:Tier2_Elevated .
+
+
+###  http://neurozeljko.org/ontologies/kinetic-action-ontology#Tier2_Elevated
+kao:Tier2_Elevated rdf:type owl:NamedIndividual ,
+                            kao:RiskTier .
+
+
+###  http://neurozeljko.org/ontologies/kinetic-action-ontology#Tier3_Standard
+kao:Tier3_Standard rdf:type owl:NamedIndividual ,
+                            kao:RiskTier .
+
+
+#################################################################
+#    General axioms
+#################################################################
+
+[ rdf:type owl:AllDisjointClasses ;
+  owl:members ( kao:ActionType
+                kao:ExecutionDecision
+                kao:LifecycleState
+                kao:PreconditionSpec
+                kao:RiskTier
+                kao:RollbackProcedure
+                odrl:Policy
+                prov:Activity
+                prov:Agent
+                prov:Entity
+              )
+] .
+
+
+[ rdf:type owl:AllDisjointClasses ;
+  owl:members ( kao:CloudService
+                kao:CustomerContract
+                kao:ProductionDatabase
+                kao:SecurityIdentity
+                kao:TreasuryAccount
+              )
+] .
+
+
+[ rdf:type owl:AllDifferent ;
+  owl:distinctMembers ( kao:Decision_Approved
+                        kao:Decision_Blocked
+                        kao:Decision_EscalatedHITL
+                      )
+] .
+
+
+[ rdf:type owl:AllDifferent ;
+  owl:distinctMembers ( kao:State_Active
+                        kao:State_Degraded
+                        kao:State_Draining
+                        kao:State_Frozen
+                        kao:State_Quarantined
+                        kao:State_Revoked
+                        kao:State_Settled
+                      )
+] .
+
+
+[ rdf:type owl:AllDifferent ;
+  owl:distinctMembers ( kao:Tier1_Critical
+                        kao:Tier2_Elevated
+                        kao:Tier3_Standard
+                      )
+] .
+
+
+###  Generated by the OWL API (version 4.5.29.2024-05-13T12:11:03Z) https://github.com/owlcs/owlapi

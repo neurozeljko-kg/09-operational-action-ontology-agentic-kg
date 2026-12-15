@@ -1,0 +1,15 @@
+PREFIX kao: <http://neurozeljko.org/ontologies/kinetic-action-ontology#>
+PREFIX ops: <http://neurozeljko.org/ontologies/enterprise-operations-abox#>
+
+SELECT ?execution ?agent ?action ?decision ?preventedLossEur
+       (GROUP_CONCAT(DISTINCT STRAFTER(STR(?upstream), "#"); separator=", ") AS ?blastRadiusObjects)
+WHERE {
+    ?execution a kao:ActionExecution ;
+               kao:initiatedByAgent ?agent ;
+               kao:executesActionType ?action ;
+               kao:hasExecutionDecision ?decision .
+    OPTIONAL { ?execution kao:estimatedPreventedLossEur ?preventedLossEur . }
+    OPTIONAL { ?execution kao:impactsUpstreamObject ?upstream . }
+}
+GROUP BY ?execution ?agent ?action ?decision ?preventedLossEur
+ORDER BY DESC(?preventedLossEur)

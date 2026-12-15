@@ -1,0 +1,86 @@
+@prefix sh:   <http://www.w3.org/ns/shacl#> .
+@prefix kao:  <http://neurozeljko.org/ontologies/kinetic-action-ontology#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+kao:ActionExecutionFirewallShape
+    a sh:NodeShape ;
+    sh:targetClass kao:ActionExecution ;
+    sh:property [
+        sh:path kao:idempotencyKey ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:string ;
+        sh:message "FIREWALL BLOCK: Every ActionExecution must carry a unique xsd:string idempotencyKey." ;
+    ] ;
+    sh:property [
+        sh:path kao:agentConfidenceScore ;
+        sh:minCount 1 ;
+        sh:datatype xsd:decimal ;
+        sh:minInclusive 0.0 ;
+        sh:maxInclusive 1.0 ;
+        sh:message "FIREWALL BLOCK: Agent confidence score must be a decimal between 0.0 and 1.0." ;
+    ] ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "FIREWALL BLOCK: Autonomous approval denied - Irreversible, Critical-Risk, or High-Exposure action requires human sign-off (approvedByHuman)." ;
+        sh:prefixes [
+            sh:declare [
+                sh:prefix "kao" ;
+                sh:namespace "http://neurozeljko.org/ontologies/kinetic-action-ontology#"^^xsd:anyURI ;
+            ]
+        ] ;
+        sh:select """
+            SELECT $this
+            WHERE {
+                $this kao:hasExecutionDecision kao:Decision_Approved ;
+                      kao:executesActionType ?action .
+                { ?action a kao:IrreversibleAction . }
+                UNION
+                { ?action kao:hasRiskTier kao:Tier1_Critical . }
+                UNION
+                { ?action kao:maxFinancialExposureEur ?exp . FILTER (?exp >= 10000.00) }
+                FILTER NOT EXISTS { $this kao:approvedByHuman ?human . }
+            }
+        """ ;
+    ] ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "FIREWALL BLOCK: Requested transaction amount exceeds the autonomous agent's EUR autonomy ceiling without human approval." ;
+        sh:prefixes [
+            sh:declare [
+                sh:prefix "kao" ;
+                sh:namespace "http://neurozeljko.org/ontologies/kinetic-action-ontology#"^^xsd:anyURI ;
+            ]
+        ] ;
+        sh:select """
+            SELECT $this
+            WHERE {
+                $this kao:initiatedByAgent ?agent ;
+                      kao:requestedAmountEur ?amount ;
+                      kao:hasExecutionDecision kao:Decision_Approved .
+                ?agent kao:autonomyCeilingEur ?ceiling .
+                FILTER (?amount > ?ceiling)
+                FILTER NOT EXISTS { $this kao:approvedByHuman ?human . }
+            }
+        """ ;
+    ] ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "FIREWALL BLOCK: Agent confidence score is below the ActionType's minimum required threshold." ;
+        sh:prefixes [
+            sh:declare [
+                sh:prefix "kao" ;
+                sh:namespace "http://neurozeljko.org/ontologies/kinetic-action-ontology#"^^xsd:anyURI ;
+            ]
+        ] ;
+        sh:select """
+            SELECT $this
+            WHERE {
+                $this kao:executesActionType ?action ;
+                      kao:agentConfidenceScore ?score .
+                ?action kao:minRequiredConfidence ?minConf .
+                FILTER (?score < ?minConf)
+            }
+        """ ;
+    ] .

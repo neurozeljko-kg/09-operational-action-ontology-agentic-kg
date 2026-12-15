@@ -1,0 +1,64 @@
+{
+  "@context": {
+    "kao": "http://neurozeljko.org/ontologies/kinetic-action-ontology#",
+    "ops": "http://neurozeljko.org/ontologies/enterprise-operations-abox#",
+    "prov": "http://www.w3.org/ns/prov#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#",
+    "actionCode": "kao:actionCode",
+    "riskTier": { "@id": "kao:hasRiskTier", "@type": "@id" },
+    "requiresPriorState": { "@id": "kao:requiresPriorState", "@type": "@id" },
+    "transitionsToState": { "@id": "kao:transitionsToState", "@type": "@id" },
+    "maxFinancialExposureEur": { "@id": "kao:maxFinancialExposureEur", "@type": "xsd:decimal" },
+    "minRequiredConfidence": { "@id": "kao:minRequiredConfidence", "@type": "xsd:decimal" },
+    "governedByPolicy": { "@id": "kao:governedByPolicy", "@type": "@id" }
+  },
+  "@id": "ops:KineticActionGatewayCatalog",
+  "title": "Kinetic Operational Action Ontology - MCP Tool Governance Contract",
+  "version": "1.0.0",
+  "actions": [
+    {
+      "@id": "ops:Act_IsolateDatabaseNode",
+      "@type": ["kao:ReversibleAction", "kao:CriticalRiskAction", "kao:HitlMandatoryAction"],
+      "actionCode": "ACT-SRE-DB-ISOLATE",
+      "riskTier": "kao:Tier1_Critical",
+      "requiresPriorState": "kao:State_Active",
+      "transitionsToState": "kao:State_Quarantined",
+      "maxFinancialExposureEur": "5000.00",
+      "minRequiredConfidence": "0.92",
+      "governedByPolicy": "ops:Policy_ZeroTrustAutonomousOps"
+    },
+    {
+      "@id": "ops:Act_ExecuteTreasuryWire",
+      "@type": ["kao:ReversibleAction", "kao:CriticalRiskAction", "kao:HighExposureAction", "kao:HitlMandatoryAction"],
+      "actionCode": "ACT-FIN-WIRE-SETTLE",
+      "riskTier": "kao:Tier1_Critical",
+      "requiresPriorState": "kao:State_Active",
+      "transitionsToState": "kao:State_Settled",
+      "maxFinancialExposureEur": "250000.00",
+      "minRequiredConfidence": "0.98",
+      "governedByPolicy": "ops:Policy_TreasuryFourEyesCap"
+    },
+    {
+      "@id": "ops:Act_RevokeVendorIdentity",
+      "@type": ["kao:IrreversibleAction", "kao:HitlMandatoryAction"],
+      "actionCode": "ACT-IAM-REVOKE-SPN",
+      "riskTier": "kao:Tier2_Elevated",
+      "requiresPriorState": "kao:State_Active",
+      "transitionsToState": "kao:State_Revoked",
+      "maxFinancialExposureEur": "1500.00",
+      "minRequiredConfidence": "0.90",
+      "governedByPolicy": "ops:Policy_ZeroTrustAutonomousOps"
+    },
+    {
+      "@id": "ops:Act_DrainCanaryService",
+      "@type": ["kao:ReversibleAction"],
+      "actionCode": "ACT-SRE-SVC-DRAIN",
+      "riskTier": "kao:Tier3_Standard",
+      "requiresPriorState": "kao:State_Active",
+      "transitionsToState": "kao:State_Draining",
+      "maxFinancialExposureEur": "500.00",
+      "minRequiredConfidence": "0.85",
+      "governedByPolicy": "ops:Policy_ZeroTrustAutonomousOps"
+    }
+  ]
+}
